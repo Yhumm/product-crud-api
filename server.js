@@ -74,7 +74,7 @@ app.put('/products/:id', (req, res) => {
     return res.status(400).json({ message: 'Price must be a positive number' });
   }
 
-  // only change the fields that were sent
+  // change only the fields that were sent
   if (name) product.name = name;
   if (price !== undefined) product.price = price;
   if (description !== undefined) product.description = description;
