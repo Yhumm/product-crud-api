@@ -3,10 +3,10 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// so we can read JSON from the request body
+// so we can read JSON 
 app.use(express.json());
 
-// in-memory storage (everything resets when the server restarts)
+// in-memory storage 
 let products = [
   { id: 1, name: 'Notebook', price: 500, description: 'A5 notebook' },
   { id: 2, name: 'Pen', price: 150, description: 'Blue ink pen' }
@@ -21,7 +21,7 @@ app.get('/', (req, res) => {
 app.post('/products', (req, res) => {
   const { name, price, description } = req.body || {};
 
-  // name and price are a must, description is optional
+  // name and price 
   if (!name || price === undefined) {
     return res.status(400).json({ message: 'Name and price are required' });
   }
@@ -48,7 +48,7 @@ app.get('/products', (req, res) => {
 
 // get one product by id
 app.get('/products/:id', (req, res) => {
-  // params come in as strings, so convert to number first
+  
   const id = Number(req.params.id);
   const product = products.find((p) => p.id === id);
 
